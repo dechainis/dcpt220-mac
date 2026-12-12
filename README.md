@@ -2,7 +2,7 @@
 
 🇪🇸 [Leer en español](README.es.md)
 
-[![CI](https://github.com/dechainis/dcpt220-mac/actions/workflows/ci.yml/badge.svg)](https://github.com/dechainis/dcpt220-mac/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dechainis/dcpt220-mac/badge)](https://scorecard.dev/viewer/?uri=github.com/dechainis/dcpt220-mac)
+[![CI](https://github.com/dechainis/dcpt220-mac/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dechainis/dcpt220-mac/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dechainis/dcpt220-mac/badge)](https://scorecard.dev/viewer/?uri=github.com/dechainis/dcpt220-mac)
 
 Print to the **Brother DCP-T220** (USB) from **Word, Excel, Pages, Preview** and any macOS app with **Cmd+P**, without going through Brother iPrint&Scan.
 
