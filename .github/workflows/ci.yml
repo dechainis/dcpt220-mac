@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: ShellCheck
+        run: |
+          shellcheck instalar.sh desinstalar.sh packaging/build.sh packaging/scripts/postinstall
+          shellcheck -s sh driver/dcpt220-filter
+      - name: The filter never writes printer defaults
+        run: "! grep -n '@PJL DEFAULT' driver/dcpt220-filter"
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate PPD
+        run: cupstestppd -W translations -W filters driver/dcpt220.ppd
+      - name: Build installer
+        run: bash packaging/build.sh 0.0.0-ci

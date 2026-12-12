@@ -37,5 +37,5 @@ cp "$PKG" "$V/Instalar DCP-T220 Mac.pkg"
 cp "$RAIZ/LEEME.txt" "$V/LEEME.txt"
 cp "$RAIZ/desinstalar.sh" "$V/desinstalar.sh"
 hdiutil create -quiet -volname "DCP-T220 Mac" -srcfolder "$V" -format UDZO -ov "$DIST/DCP-T220-Mac-$VERSION.dmg"
-( cd "$DIST" && shasum -a 256 *.pkg *.dmg > SHA256SUMS.txt )
+( cd "$DIST" && shasum -a 256 -- *.pkg *.dmg > SHA256SUMS.txt )
 echo "Listo:"; ls -la "$DIST"

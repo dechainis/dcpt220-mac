@@ -29,7 +29,11 @@ El instalador no está firmado ni notarizado por Apple. Ve a **Ajustes del Siste
 Puedes comprobar el archivo antes de instalar:
 
 ```sh
-shasum -a 256 DCP-T220-Mac-*.dmg   # compáralo con SHA256SUMS.txt del release
+# Prueba que el archivo lo generó GitHub Actions desde el código público
+gh attestation verify DCP-T220-Mac-*.dmg -R dechainis/dcpt220-mac
+
+# O compara el checksum con SHA256SUMS.txt del release
+shasum -a 256 DCP-T220-Mac-*.dmg
 ```
 
 ### Si la impresora no estaba conectada al instalar
@@ -79,6 +83,10 @@ Sin servicios en segundo plano, sin conexiones a internet, sin extensiones de ke
 | Escaneo, nivel de tinta, sin bordes | No incluido (usa iPrint&Scan para escanear) |
 
 macOS muestra al instalar: *"Printer drivers are deprecated and will stop working in a future version of CUPS"*. Es un aviso de Apple para todos los drivers PPD; hoy funcionan, pero una versión futura de macOS podría dejarlos sin soporte.
+
+## Seguridad
+
+Ver [SECURITY.md](SECURITY.md): qué hace y qué no hace el driver, y cómo reportar una vulnerabilidad en privado. Cada cambio pasa por ShellCheck en CI.
 
 ## Generar el instalador
 

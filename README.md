@@ -2,6 +2,8 @@
 
 🇪🇸 [Leer en español](README.es.md)
 
+[![CI](https://github.com/dechainis/dcpt220-mac/actions/workflows/ci.yml/badge.svg)](https://github.com/dechainis/dcpt220-mac/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dechainis/dcpt220-mac/badge)](https://scorecard.dev/viewer/?uri=github.com/dechainis/dcpt220-mac)
+
 Print to the **Brother DCP-T220** (USB) from **Word, Excel, Pages, Preview** and any macOS app with **Cmd+P**, without going through Brother iPrint&Scan.
 
 > Community project. Not official or endorsed by Brother.
@@ -29,7 +31,11 @@ The installer isn't signed or notarized by Apple. Go to **System Settings → Pr
 You can verify the file before installing:
 
 ```sh
-shasum -a 256 DCP-T220-Mac-*.dmg   # compare with SHA256SUMS.txt in the release
+# Proves the file was built by GitHub Actions from this repo's public source
+gh attestation verify DCP-T220-Mac-*.dmg -R dechainis/dcpt220-mac
+
+# Or compare the checksum with SHA256SUMS.txt in the release
+shasum -a 256 DCP-T220-Mac-*.dmg
 ```
 
 ### If the printer wasn't connected during install
@@ -81,6 +87,10 @@ No background services, no network connections, no kernel extensions. The filter
 | Scanning, ink levels, borderless | Not included (use iPrint&Scan to scan) |
 
 During install macOS prints: *"Printer drivers are deprecated and will stop working in a future version of CUPS"*. That's Apple's warning for all PPD drivers; they work today, but a future macOS release could drop support.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for what the driver can and can't do, and how to report a vulnerability privately. Every change is checked by ShellCheck in CI.
 
 ## Build the installer
 
