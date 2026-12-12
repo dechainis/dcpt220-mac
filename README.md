@@ -1,40 +1,42 @@
-# Brother DCP-T220 para Mac
+# Brother DCP-T220 for Mac
 
-Imprime en la **Brother DCP-T220** (USB) desde **Word, Excel, Pages, Vista Previa** y cualquier app de macOS con **Cmd+P**, sin pasar por Brother iPrint&Scan.
+🇪🇸 [Leer en español](README.es.md)
 
-> Proyecto comunitario. No es oficial ni está respaldado por Brother.
+Print to the **Brother DCP-T220** (USB) from **Word, Excel, Pages, Preview** and any macOS app with **Cmd+P**, without going through Brother iPrint&Scan.
 
-## ¿Por qué hace falta?
+> Community project. Not official or endorsed by Brother.
 
-Brother no publica un driver de impresión de macOS para la DCP-T220: su página dice *"Use Brother iPrint&Scan to print. This model does not support AirPrint."* La impresora:
+## Why is this needed?
 
-- no expone IPP sobre USB (interfaz USB 7/1/**2**, no 7/1/4), así que macOS no puede usarla sin driver;
-- se identifica como `CMD:HBP,PJL`: no entiende PostScript, PCL ni PDF.
+Brother doesn't ship a macOS print driver for the DCP-T220. Their download page says: *"Use Brother iPrint&Scan to print. This model does not support AirPrint."* The printer:
 
-Este driver usa lo que macOS ya trae (`cgpdftoraster` genera PWG Raster) y un filtro de ~45 líneas que envuelve cada trabajo en los comandos PJL que la DCP-T220 acepta (`@PJL ENTER LANGUAGE=PWGRASTER`).
+- doesn't expose IPP over USB (USB interface 7/1/**2**, not 7/1/4), so macOS can't use it driverless;
+- identifies itself as `CMD:HBP,PJL`: it doesn't understand PostScript, PCL or PDF.
 
-## Instalar (recomendado: DMG)
+This driver uses what macOS already ships (`cgpdftoraster` renders PWG Raster) plus a ~45-line filter that wraps each job in the PJL commands the DCP-T220 accepts (`@PJL ENTER LANGUAGE=PWGRASTER`).
 
-1. Descarga el `.dmg` de [Releases](https://github.com/dechainis/dcpt220-mac/releases/latest) y ábrelo.
-2. Conecta la DCP-T220 por USB y préndela.
-3. Abre **Instalar DCP-T220 Mac.pkg** → Continuar → Aceptar → Instalar → contraseña de tu Mac.
-4. En cualquier app: **Cmd+P → Brother DCP-T220**.
+## Install (recommended: DMG)
 
-### "No se puede abrir porque es de un desarrollador no identificado"
+1. Download the `.dmg` from [Releases](https://github.com/dechainis/dcpt220-mac/releases/latest) and open it.
+2. Connect the DCP-T220 via USB and turn it on.
+3. Open **Instalar DCP-T220 Mac.pkg** → Continue → Agree → Install → enter your Mac password.
+4. In any app: **Cmd+P → Brother DCP-T220**.
 
-El instalador no está firmado ni notarizado por Apple. Ve a **Ajustes del Sistema → Privacidad y seguridad**, baja hasta el aviso del instalador y pulsa **Abrir de todos modos**. No desactives Gatekeeper.
+### "Can't be opened because it is from an unidentified developer"
 
-Puedes comprobar el archivo antes de instalar:
+The installer isn't signed or notarized by Apple. Go to **System Settings → Privacy & Security**, scroll to the installer notice and click **Open Anyway**. Don't disable Gatekeeper.
+
+You can verify the file before installing:
 
 ```sh
-shasum -a 256 DCP-T220-Mac-*.dmg   # compáralo con SHA256SUMS.txt del release
+shasum -a 256 DCP-T220-Mac-*.dmg   # compare with SHA256SUMS.txt in the release
 ```
 
-### Si la impresora no estaba conectada al instalar
+### If the printer wasn't connected during install
 
-**Ajustes del Sistema → Impresoras y escáneres → Agregar impresora** → elige la DCP-T220 (USB) → en **Usar**, *Seleccionar software* → busca **Brother DCP-T220 Mac**.
+**System Settings → Printers & Scanners → Add Printer** → choose the DCP-T220 (USB) → under **Use**, *Select Software* → search for **Brother DCP-T220 Mac**.
 
-## Instalar desde el código (Terminal)
+## Install from source (Terminal)
 
 ```sh
 git clone https://github.com/dechainis/dcpt220-mac.git
@@ -42,54 +44,56 @@ cd dcpt220-mac
 sudo bash instalar.sh
 ```
 
-## Opciones de impresión
+## Print options
 
-| Opción | Valores |
+The print dialog options are labeled in Spanish:
+
+| Option | Values |
 |---|---|
-| Calidad | Borrador (300 dpi), **Normal** (600 dpi), Alta (600 dpi, render HIGH) |
-| Color | Color, Blanco y negro |
-| Papel | **A4**, Carta, Oficio (Legal), A5 |
+| Calidad (Quality) | Borrador / Draft (300 dpi), **Normal** (600 dpi), Alta / High (600 dpi, HIGH rendering) |
+| Color | Color, Blanco y negro (Grayscale) |
+| Papel (Paper) | **A4**, Carta (Letter), Oficio (Legal), A5 |
 
-## Desinstalar
+## Uninstall
 
 ```sh
 sudo bash desinstalar.sh
 ```
 
-Quita la impresora `Brother_DCP_T220`, `/Library/Printers/DCPT220Mac` y su PPD. No toca iPrint&Scan.
+Removes the `Brother_DCP_T220` printer, `/Library/Printers/DCPT220Mac` and its PPD. iPrint&Scan is left untouched.
 
-## Qué instala
+## What it installs
 
-| Ruta | Contenido |
+| Path | Contents |
 |---|---|
-| `/Library/Printers/DCPT220Mac/dcpt220-filter` | Filtro CUPS (shell script) |
-| `/Library/Printers/DCPT220Mac/dcpt220.ppd` | Descripción de la impresora |
-| `/Library/Printers/PPDs/Contents/Resources/Brother-DCP-T220-Mac.ppd` | El mismo PPD, para que aparezca en *Agregar impresora* |
+| `/Library/Printers/DCPT220Mac/dcpt220-filter` | CUPS filter (shell script) |
+| `/Library/Printers/DCPT220Mac/dcpt220.ppd` | Printer description |
+| `/Library/Printers/PPDs/Contents/Resources/Brother-DCP-T220-Mac.ppd` | Same PPD, so it shows up in *Add Printer* |
 
-Sin servicios en segundo plano, sin conexiones a internet, sin extensiones de kernel. El filtro solo envía `@PJL SET` (ajustes del trabajo) y nunca `@PJL DEFAULT`, así que no cambia la configuración guardada de la impresora.
+No background services, no network connections, no kernel extensions. The filter only sends `@PJL SET` (per-job settings) and never `@PJL DEFAULT`, so it doesn't change the printer's saved configuration.
 
-## Compatibilidad
+## Compatibility
 
-| | Estado |
+| | Status |
 |---|---|
-| macOS 27 · Apple Silicon | Probado |
-| Otras versiones de macOS / Intel | Debería funcionar (todo es shell + CUPS), no probado |
-| Escaneo, nivel de tinta, sin bordes | No incluido (usa iPrint&Scan para escanear) |
+| macOS 27 · Apple Silicon | Tested |
+| Other macOS versions / Intel | Should work (it's all shell + CUPS), not tested |
+| Scanning, ink levels, borderless | Not included (use iPrint&Scan to scan) |
 
-macOS muestra al instalar: *"Printer drivers are deprecated and will stop working in a future version of CUPS"*. Es un aviso de Apple para todos los drivers PPD; hoy funcionan, pero una versión futura de macOS podría dejarlos sin soporte.
+During install macOS prints: *"Printer drivers are deprecated and will stop working in a future version of CUPS"*. That's Apple's warning for all PPD drivers; they work today, but a future macOS release could drop support.
 
-## Generar el instalador
+## Build the installer
 
 ```sh
-bash packaging/build.sh 1.0.0   # crea dist/*.pkg, dist/*.dmg y SHA256SUMS.txt
+bash packaging/build.sh 1.0.0   # creates dist/*.pkg, dist/*.dmg and SHA256SUMS.txt
 ```
 
-Para distribuirlo sin el aviso de Gatekeeper haría falta firmarlo con un certificado *Developer ID Installer* y notarizarlo con Apple.
+Distributing it without the Gatekeeper warning would require signing with a *Developer ID Installer* certificate and notarizing with Apple.
 
-## Créditos
+## Credits
 
-El formato del sobre PJL + PWG Raster para esta impresora se documentó primero en [zama-tui/brother-pwg-macos](https://github.com/zama-tui/brother-pwg-macos). Este proyecto es una implementación propia y más pequeña, con interfaz en español.
+The PJL + PWG Raster envelope for this printer was first documented by [zama-tui/brother-pwg-macos](https://github.com/zama-tui/brother-pwg-macos). This project is a smaller, from-scratch implementation with a Spanish-language UI.
 
-## Licencia
+## License
 
-MIT. Brother es marca de su titular.
+MIT. Brother is a trademark of its owner.
