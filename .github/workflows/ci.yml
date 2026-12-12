@@ -17,7 +17,10 @@ jobs:
           shellcheck instalar.sh desinstalar.sh packaging/build.sh packaging/scripts/postinstall
           shellcheck -s sh driver/dcpt220-filter
       - name: The filter never writes printer defaults
-        run: "! grep -n '@PJL DEFAULT' driver/dcpt220-filter"
+        run: |
+          if grep -v '^[[:space:]]*#' driver/dcpt220-filter | grep -n '@PJL DEFAULT'; then
+            echo "::error::dcpt220-filter must never send @PJL DEFAULT"; exit 1
+          fi
   build:
     runs-on: macos-latest
     steps:
