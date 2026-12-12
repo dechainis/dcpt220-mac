@@ -2,7 +2,7 @@
 
 🇪🇸 [Leer en español](README.es.md)
 
-[![CI](https://github.com/dechainis/dcpt220-mac/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dechainis/dcpt220-mac/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dechainis/dcpt220-mac/badge)](https://scorecard.dev/viewer/?uri=github.com/dechainis/dcpt220-mac) [![VirusTotal](https://img.shields.io/badge/VirusTotal-v1.0.2%20dmg-394EFF?logo=virustotal)](https://www.virustotal.com/gui/file/336a91b89dd404699c1359078ac1aa1451bbb97140e3f9e63ea7b42e4d13834d)
+[![CI](https://github.com/dechainis/dcpt220-mac/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dechainis/dcpt220-mac/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dechainis/dcpt220-mac/badge)](https://scorecard.dev/viewer/?uri=github.com/dechainis/dcpt220-mac) [![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F58%20clean-brightgreen?logo=virustotal)](https://www.virustotal.com/gui/file/336a91b89dd404699c1359078ac1aa1451bbb97140e3f9e63ea7b42e4d13834d)
 
 Print to the **Brother DCP-T220** (USB) from **Word, Excel, Pages, Preview** and any macOS app with **Cmd+P**, without going through Brother iPrint&Scan.
 
@@ -35,7 +35,7 @@ You can verify the file before installing:
 gh attestation verify DCP-T220-Mac-*.dmg -R dechainis/dcpt220-mac
 
 # Or compare the checksum with SHA256SUMS.txt in the release
-# VirusTotal scan of the v1.0.2 DMG: https://www.virustotal.com/gui/file/336a91b89dd404699c1359078ac1aa1451bbb97140e3f9e63ea7b42e4d13834d
+# VirusTotal (v1.0.2 DMG, 0/58 detections): https://www.virustotal.com/gui/file/336a91b89dd404699c1359078ac1aa1451bbb97140e3f9e63ea7b42e4d13834d
 shasum -a 256 DCP-T220-Mac-*.dmg
 ```
 

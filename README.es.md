@@ -33,7 +33,7 @@ Puedes comprobar el archivo antes de instalar:
 gh attestation verify DCP-T220-Mac-*.dmg -R dechainis/dcpt220-mac
 
 # O compara el checksum con SHA256SUMS.txt del release
-# Análisis de VirusTotal del DMG v1.0.2: https://www.virustotal.com/gui/file/336a91b89dd404699c1359078ac1aa1451bbb97140e3f9e63ea7b42e4d13834d
+# VirusTotal (DMG v1.0.2, 0/58 detecciones): https://www.virustotal.com/gui/file/336a91b89dd404699c1359078ac1aa1451bbb97140e3f9e63ea7b42e4d13834d
 shasum -a 256 DCP-T220-Mac-*.dmg
 ```
 
