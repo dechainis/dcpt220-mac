@@ -1,0 +1,51 @@
+#!/bin/sh
+# dcpt220-filter — filtro CUPS para Brother DCP-T220 (USB) en macOS.
+# Recibe PWG Raster (generado por macOS) y lo envuelve en PJL de trabajo.
+# Regla: solo "@PJL SET" (vale para este trabajo). Nunca "@PJL DEFAULT",
+# que cambiaría la configuración guardada de la impresora.
+# Argumentos CUPS: 1=job 2=usuario 3=título 4=copias 5=opciones 6=archivo
+set -u
+JOB="${1:-0}"; OPTS="${5:-}"; FILE="${6:-}"
+
+opcion() { # opcion NOMBRE DEFECTO  (gana la última aparición)
+  v=$(printf '%s\n' "$OPTS" | tr ' ' '\n' | grep -i "^$1=" | tail -1 | cut -d= -f2-)
+  [ -n "$v" ] && printf '%s' "$v" || printf '%s' "$2"
+}
+
+case "$(opcion PageSize A4)" in
+  Letter*|letter*|na_letter*) PAPEL=LETTER ;;
+  Legal*|legal*|na_legal*)    PAPEL=LEGAL ;;
+  A5*|a5*|iso_a5*)            PAPEL=A5 ;;
+  *)                          PAPEL=A4 ;;
+esac
+case "$(opcion ColorModel RGB)" in
+  Gray*|gray*|sgray*) MODO=GRAYSCALE ;;
+  *)                  MODO=COLOR ;;
+esac
+case "$(opcion Calidad Normal)" in
+  Borrador) CALIDAD=DRAFT ;;
+  Alta)     CALIDAD=HIGH ;;
+  *)        CALIDAD=NORMAL ;;
+esac
+# El nombre del trabajo va fijo: así ningún título de documento
+# puede colar comandos PJL a la impresora.
+NOMBRE="CUPS $(printf '%s' "$JOB" | tr -cd '0-9')"
+
+echo "DEBUG: dcpt220: papel=$PAPEL modo=$MODO calidad=$CALIDAD" >&2
+UEL=$(printf '\033%%-12345X')
+printf '%s' "$UEL"
+printf '@PJL JOB NAME="%s"\r\n' "$NOMBRE"
+printf '@PJL SET PAPER=%s\r\n' "$PAPEL"
+printf '@PJL SET MEDIATYPE=PLAIN\r\n'
+printf '@PJL SET PRINTQUALITY=%s\r\n' "$CALIDAD"
+printf '@PJL SET RENDERMODE=%s\r\n' "$MODO"
+printf '@PJL SET DUPLEX=OFF\r\n'
+printf '@PJL SET BORDERLESS=OFF\r\n'
+printf '@PJL SET JTTOPMARGIN=0\r\n@PJL SET JTBOTMARGIN=0\r\n'
+printf '@PJL SET JTLEFTMARGIN=0\r\n@PJL SET JTRIGHTMARGIN=0\r\n'
+printf '@PJL ENTER LANGUAGE=PWGRASTER\r\n'
+if [ -n "$FILE" ]; then cat -- "$FILE" || exit 1; else cat || exit 1; fi
+printf '%s' "$UEL"
+printf '@PJL EOJ NAME="%s"\r\n' "$NOMBRE"
+printf '%s' "$UEL"
+exit 0

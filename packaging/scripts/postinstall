@@ -1,0 +1,14 @@
+#!/bin/bash
+# Se ejecuta como root al terminar el instalador .pkg.
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+[ "${3:-/}" = / ] || exit 0
+DIR=/Library/Printers/DCPT220Mac
+COLA=Brother_DCP_T220
+URI="$(lpinfo --timeout 15 -v 2>/dev/null | awk '$1=="direct" && $2 ~ /^usb:\/\/Brother\/DCP-T220/ {print $2; exit}' || true)"
+if [ -z "$URI" ]; then
+  echo "Driver instalado. No se encontró la DCP-T220 por USB: agrégala en Ajustes > Impresoras y escáneres."
+  exit 0
+fi
+lpadmin -p "$COLA" -D "Brother DCP-T220" -L "USB" -v "$URI" -P "$DIR/dcpt220.ppd" -E \
+  -o PageSize=A4 -o printer-is-shared=false || echo "No se pudo agregar la impresora automáticamente."
+exit 0

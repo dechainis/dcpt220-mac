@@ -1,0 +1,18 @@
+BROTHER DCP-T220 PARA MAC
+=========================
+
+1. Conecta la DCP-T220 por USB y préndela.
+2. Abre "Instalar DCP-T220 Mac.pkg".
+   - Si macOS dice que no puede abrirlo: Ajustes del Sistema >
+     Privacidad y seguridad > "Abrir de todos modos". (El instalador
+     no está firmado por Apple; es un proyecto comunitario.)
+3. Continuar > Aceptar > Instalar, y escribe la contraseña de tu Mac.
+4. En Word (o cualquier app): Cmd+P > "Brother DCP-T220".
+
+Primera prueba recomendada: A4, Normal, Blanco y negro.
+
+Para desinstalar, en Terminal:
+  sudo bash "/Volumes/DCP-T220 Mac/desinstalar.sh"
+
+Código y ayuda: https://github.com/dechainis/dcpt220-mac
+No es un producto oficial de Brother.
